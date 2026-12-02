@@ -8,7 +8,7 @@ package.path = dev_config .. "/lua/?.lua;" .. dev_config .. "/lua/?/init.lua;" .
 require("autocmds")
 require("options")
 require("mappings")
-require("plugins-setup")
+require("plugins")
 
 -- Theme configuration
 local bufferline = require("integrations.bufferline")
