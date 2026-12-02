@@ -1,8 +1,16 @@
 return {
 	{
-		"kylechui/nvim-surround",
-		version = "^4.0.0", -- Use for stability; omit to use `main` branch for the latest features
-		event = "VeryLazy",
+		"nvim-mini/mini.surround",
+		version = "*",
+		lazy = false,
+		opts = {},
+	},
+	{
+		"hiasr/vim-zellij-navigator.nvim",
+		lazy = false,
+		config = function()
+			require("vim-zellij-navigator").setup()
+		end,
 	},
 	{
 		"numToStr/Comment.nvim",

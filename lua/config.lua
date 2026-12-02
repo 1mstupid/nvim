@@ -1,6 +1,6 @@
 local config = {
 	defaults = {
-		transparent = false,
+		transparent = true,
 		italics = {
 			comments = true,
 			keywords = false,

@@ -1,30 +1,30 @@
 local p = {
-	background_low = "#1a1b26",
-	background = "#24283b",
-	background_high = "#3b4261",
-	background_higher = "#414868",
-	foreground = "#c0caf5",
+	background_low = "#282828",
+	background = "#3c3836",
+	background_high = "#504945",
+	background_higher = "#928374",
+	foreground = "#ebdbb2",
 
-	grey = "#565f89",
-	dark_grey = "#3b4261",
+	grey = "#928374",
+	dark_grey = "#504945",
 
-	red = "#f7768e",
-	red_dark = "#f7768e",
+	red = "#fb4934",
+	red_dark = "#fb4934",
 
-	lavender = "#7dcfff",
-	lavender_dark = "#bb9af7",
+	lavender = "#8ec07c",
+	lavender_dark = "#d3869b",
 
-	moss = "#9ece6a",
-	moss_dark = "#9ece6a",
+	moss = "#98971a",
+	moss_dark = "#b8bb26",
 
-	green = "#7aa2f7",
-	green_dark = "#9ece6a",
+	green = "#fabd2f",
+	green_dark = "#98971a",
 
-	yellow = "#e0af68",
-	yellow_dark = "#e0af68",
+	yellow = "#d79921",
+	yellow_dark = "#fabd2f",
 
-	lime = "#7aa2f7",
-	lime_dark = "#9ece6a",
+	lime = "#fabd2f",
+	lime_dark = "#b8bb26",
 }
 
 local M = {}
@@ -33,26 +33,26 @@ function M.pick()
 	local colorscheme = vim.deepcopy(p)
 
 	colorscheme.terminal = {
-		black = "#15161e",
-		red = "#f7768e",
-		green = "#9ece6a",
-		yellow = "#e0af68",
-		blue = "#7aa2f7",
-		magenta = "#bb9af7",
-		cyan = "#7dcfff",
-		white = "#a9b1d6",
+		black = "#282828",
+		red = "#cc241d",
+		green = "#98971a",
+		yellow = "#d79921",
+		blue = "#458588",
+		magenta = "#b16286",
+		cyan = "#689d6a",
+		white = "#a89984",
 
-		bright_black = "#414868",
-		bright_red = "#f7768e",
-		bright_green = "#9ece6a",
-		bright_yellow = "#e0af68",
-		bright_blue = "#7aa2f7",
-		bright_magenta = "#bb9af7",
-		bright_cyan = "#7dcfff",
-		bright_white = "#c0caf5",
+		bright_black = "#928374",
+		bright_red = "#fb4934",
+		bright_green = "#b8bb26",
+		bright_yellow = "#fabd2f",
+		bright_blue = "#83a598",
+		bright_magenta = "#d3869b",
+		bright_cyan = "#8ec07c",
+		bright_white = "#ebdbb2",
 
-		background = "#1a1b26",
-		foreground = "#c0caf5",
+		background = "#282828",
+		foreground = "#ebdbb2",
 	}
 
 	return colorscheme
