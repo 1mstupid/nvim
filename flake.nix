@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
   };
 
@@ -63,38 +64,9 @@
           runtimePkgs = pkgList;
           settings.config_directory = "/home/waltz/Projects/nvim";
         };
-
-        desktopItem = pkgs.makeDesktopItem {
-          name = "nvim-waltz-remote";
-          desktopName = "Neovim";
-          genericName = "Text Editor";
-          comment = "Edit text files";
-
-          exec = "${pkgs.alacritty}/bin/alacritty -e ${neovim}/bin/nvim %F";
-
-          terminal = false;
-
-          categories = [
-            "Utility"
-            "TextEditor"
-            "Development"
-          ];
-
-          icon = "nvim";
-          startupNotify = false;
-        };
       in {
         default = neovim;
         neovim = neovim;
-
-        nvim-desktop = pkgs.symlinkJoin {
-          name = "nvim-desktop";
-
-          paths = [
-            neovim
-            desktopItem
-          ];
-        };
       }
     );
   };
