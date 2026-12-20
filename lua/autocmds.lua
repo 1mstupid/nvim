@@ -52,3 +52,43 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.highlight.on_yank()
 	end,
 })
+vim.opt.laststatus = 0
+
+if vim.env.ZELLIJ then
+	local zellij_group = vim.api.nvim_create_augroup("ZellijStatus", { clear = true })
+	local mode_map = {
+		n = "NORMAL",
+		i = "INSERT",
+		v = "VISUAL",
+		V = "V-LINE",
+		["\22"] = "V-BLOCK",
+		c = "COMMAND",
+		R = "REPLACE",
+		t = "TERMINAL",
+	}
+
+	local function update_zjstatus()
+		local mode = mode_map[vim.fn.mode()] or vim.fn.mode()
+		local file = vim.fn.expand("%:t")
+		if file == "" then
+			file = "[No Name]"
+		end
+		local modified = vim.bo.modified and " [+]" or ""
+
+		local payload = string.format(" %s | %s%s ", mode, file, modified)
+
+		vim.system({ "zellij", "pipe", "--name", "nvim_status", "--", payload })
+	end
+
+	vim.api.nvim_create_autocmd({ "ModeChanged", "BufEnter", "BufModifiedSet", "FocusGained" }, {
+		group = zellij_group,
+		callback = update_zjstatus,
+	})
+
+	vim.api.nvim_create_autocmd("VimLeavePre", {
+		group = zellij_group,
+		callback = function()
+			vim.fn.system({ "zellij", "pipe", "--name", "nvim_status", "--", "" })
+		end,
+	})
+end

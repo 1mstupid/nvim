@@ -10,8 +10,8 @@ require("obsidian").setup({
 			path = "~/Documents/Vaults/personal",
 		},
 		{
-			name = "work",
-			path = "~/Documents/Vaults/work",
+			name = "studies",
+			path = "~/Documents/Vaults/studies",
 		},
 	},
 })

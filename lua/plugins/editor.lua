@@ -1,5 +1,6 @@
 vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.surround", version = vim.version.range("*") },
+	"https://github.com/nvim-zh/better-escape.vim",
 	"https://github.com/hiasr/vim-zellij-navigator.nvim",
 	"https://github.com/numToStr/Comment.nvim",
 	"https://github.com/stevearc/oil.nvim",

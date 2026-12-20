@@ -104,13 +104,6 @@ hipatterns.setup({
 	},
 })
 
--- Lualine
-require("lualine").setup({
-	options = {
-		theme = "waltz",
-	},
-})
-
 -- Formatting
 require("conform").setup({
 	formatters_by_ft = {
