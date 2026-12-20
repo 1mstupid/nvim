@@ -3,21 +3,17 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
     wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
+    wrappers.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = {
     self,
     nixpkgs,
+    wrappers,
     ...
   } @ inputs: let
-    supportedSystems = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "x86_64-darwin"
-      "aarch64-darwin"
-    ];
+    supportedSystems = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
 
     forAllSystems = f:
       nixpkgs.lib.genAttrs supportedSystems (
@@ -26,6 +22,15 @@
   in {
     packages = forAllSystems (
       pkgs: let
+        patchedPkgs = pkgs.extend (final: prev: {
+          neovim-unwrapped = prev.neovim-unwrapped.overrideAttrs (old: {
+            postInstall =
+              (old.postInstall or "")
+              + ''                 ln -sf nvim.desktop
+                $out/share/applications/org.neovim.nvim.desktop '';
+          });
+        });
+
         pkgList = with pkgs; [
           # LSPs
           lua-language-server
@@ -54,7 +59,7 @@
         ];
 
         neovim = inputs.wrappers.wrappers.neovim.wrap {
-          inherit pkgs;
+          pkgs = patchedPkgs;
 
           env = {
             CONFIG_ROOT = "/home/waltz/Projects/nvim";
