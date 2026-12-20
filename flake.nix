@@ -3,8 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
-    wrappers.inputs.nixpkgs.follows = "nixpkgs";
+
+    wrappers = {
+      url = "github:BirdeeHub/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -25,9 +28,13 @@
         patchedPkgs = pkgs.extend (final: prev: {
           neovim-unwrapped = prev.neovim-unwrapped.overrideAttrs (old: {
             postInstall =
-              (old.postInstall or "")
-              + ''                 ln -sf nvim.desktop
-                $out/share/applications/org.neovim.nvim.desktop '';
+              ''                mkdir -p $out/share/applications
+
+                         ln -sf \
+                           $out/share/applications/nvim.desktop \
+                           $out/share/applications/org.neovim.nvim.desktop
+              ''
+              + (old.postInstall or "");
           });
         });
 
